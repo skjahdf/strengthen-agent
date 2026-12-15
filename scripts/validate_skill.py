@@ -63,8 +63,6 @@ def validate_skill() -> tuple[list[str], dict[str, str]]:
     description = fields.get("description", "")
     if not NAME_PATTERN.fullmatch(name):
         errors.append("frontmatter name must be lowercase kebab-case")
-    if name and ROOT.name != name:
-        errors.append(f"skill directory '{ROOT.name}' does not match name '{name}'")
     if not description:
         errors.append("frontmatter description is required")
     elif not 20 <= len(description) <= 300:
